@@ -239,97 +239,137 @@
       <span class="section-rule"></span>
     </div>
 
+    <!-- 3D project orbit (drawn by projects3d.js) -->
+    <div class="work-stage frame reveal" id="workStage" tabindex="0" role="group"
+         aria-label="3D orbit of projects. Use the left and right arrow keys to rotate, Enter to open the selected project.">
+      <span class="tick"></span>
+      <canvas id="workCanvas" aria-hidden="true"></canvas>
+      <p class="stage-hud stage-hud--tl" aria-hidden="true">ORBIT / <span id="stageCount">06</span> PROJECTS</p>
+      <p class="stage-hud stage-hud--tr" aria-hidden="true"><span class="hint-fine">[ DRAG TO ORBIT &middot; CLICK FOR DETAILS ]</span><span class="hint-touch">[ SWIPE &middot; TAP FOR DETAILS ]</span></p>
+      <div class="stage-readout" aria-hidden="true">
+        <p class="readout-id"></p>
+        <p class="readout-title"></p>
+        <p class="readout-stack"></p>
+      </div>
+    </div>
+
     <div class="showcase-grid">
-      <article class="show-card glass reveal">
+      <article class="show-card glass reveal" id="p-01" data-3d="rover" data-color="sage">
         <span class="bb"><i></i><i></i><i></i><i></i></span>
         <div class="show-media" role="img" aria-label="GreenGuard project cover"><div class="img m1"></div></div>
         <p class="show-id">P-01 / CAPSTONE — SDAIA T5</p>
         <h3 class="show-title">GreenGuard</h3>
-        <p class="show-desc">
-          Line-following agricultural robot with a Raspberry Pi camera. A tuned
-          MobileNet classifies plants as healthy or diseased at ~97% and the
-          robot treats infections automatically.
-        </p>
         <p class="show-stack">Python &middot; TensorFlow &middot; TFLite &middot; Raspberry Pi &middot; Arduino</p>
         <div class="show-links">
+          <button type="button" class="show-open" aria-haspopup="dialog">Details</button>
           <a href="https://github.com/lenaAlenazi/GreenGuard_CapstoneProject_T5" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <!-- full description: shown in the pop-up window -->
+        <div class="show-more" hidden>
+          <p class="show-desc">
+            Line-following agricultural robot with a Raspberry Pi camera. A tuned
+            MobileNet classifies plants as healthy or diseased at ~97% and the
+            robot treats infections automatically.
+          </p>
         </div>
       </article>
 
-      <article class="show-card glass reveal">
+      <article class="show-card glass reveal" id="p-02" data-3d="leaf" data-color="gold">
         <span class="bb"><i></i><i></i><i></i><i></i></span>
         <div class="show-media" role="img" aria-label="Coffee Leaf Classifier research preview"><div class="img m2"></div></div>
         <p class="show-id">P-02 / PUBLISHED RESEARCH</p>
         <h3 class="show-title">Coffee Leaf Classifier</h3>
-        <p class="show-desc">
-          Stage-wise framework of four CNNs over a custom benchmark merged from
-          five public datasets — published as a Springer conference paper.
-        </p>
         <p class="show-stack">VGG16 &middot; EfficientNetB0 &middot; DenseNet121 &middot; ResNet152-V2</p>
         <div class="show-links">
+          <button type="button" class="show-open" aria-haspopup="dialog">Details</button>
           <a href="https://github.com/lenaAlenazi/Coffee-Leaf-Diseases-Classification-using-Deep-Learning-Models" target="_blank" rel="noopener">GitHub</a>
           <a href="https://link.springer.com/chapter/10.1007/978-3-031-53237-5_14" target="_blank" rel="noopener">Paper</a>
         </div>
+        <!-- full description: shown in the pop-up window -->
+        <div class="show-more" hidden>
+          <p class="show-desc">
+            Stage-wise framework of four CNNs over a custom benchmark merged from
+            five public datasets — published as a Springer conference paper.
+          </p>
+        </div>
       </article>
 
-      <article class="show-card glass reveal">
+      <article class="show-card glass reveal" id="p-03" data-3d="bag" data-color="blush">
         <span class="bb"><i></i><i></i><i></i><i></i></span>
         <div class="show-media" role="img" aria-label="VIN Store project preview"><div class="img m3"></div></div>
         <p class="show-id">P-03 / TEAM PROJECT</p>
         <h3 class="show-title">VIN Store</h3>
-        <p class="show-desc">
-          Storefront designed and shipped for a real art studio — from
-          social-media-only to its own web presence, as a team of four.
-        </p>
         <p class="show-stack">Web design &middot; e-commerce UX</p>
         <div class="show-links">
+          <button type="button" class="show-open" aria-haspopup="dialog">Details</button>
           <a href="https://github.com/lenaAlenazi/VIN_PROJECT" target="_blank" rel="noopener">GitHub</a>
           <a href="https://ourvinstore.wixsite.com/vinstore" target="_blank" rel="noopener">Live site</a>
         </div>
+        <!-- full description: shown in the pop-up window -->
+        <div class="show-more" hidden>
+          <p class="show-desc">
+            Storefront designed and shipped for a real art studio — from
+            social-media-only to its own web presence, as a team of four.
+          </p>
+        </div>
       </article>
 
-      <article class="show-card glass reveal">
+      <article class="show-card glass reveal" id="p-04" data-3d="bars" data-color="blue">
         <span class="bb"><i></i><i></i><i></i><i></i></span>
         <div class="show-media" role="img" aria-label="Call Center Performance Dashboard preview"><div class="img m4"></div></div>
         <p class="show-id">P-04 / DATA ANALYTICS</p>
         <h3 class="show-title">Call Center Performance Dashboard</h3>
-        <p class="show-desc">
-          An interactive Power BI dashboard to monitor and evaluate call center
-          performance — turning raw operational data into KPIs and trends
-          decision-makers can act on.
-        </p>
         <p class="show-stack">Power BI &middot; DAX &middot; data modeling</p>
+        <div class="show-links">
+          <button type="button" class="show-open" aria-haspopup="dialog">Details</button>
+        </div>
+        <!-- full description: shown in the pop-up window -->
+        <div class="show-more" hidden>
+          <p class="show-desc">
+            An interactive Power BI dashboard to monitor and evaluate call center
+            performance — turning raw operational data into KPIs and trends
+            decision-makers can act on.
+          </p>
+        </div>
       </article>
 
-      <article class="show-card glass reveal">
+      <article class="show-card glass reveal" id="p-05" data-3d="forest" data-color="taupe">
         <span class="bb"><i></i><i></i><i></i><i></i></span>
         <div class="show-media" role="img" aria-label="Elite Training Programs feature importance chart"><div class="img m5"></div></div>
         <p class="show-id">P-05   / TEAM PROJECT / MACHINE LEARNING</p>
         <h3 class="show-title">Elite Training Programs</h3>
-        <p class="show-desc">
-          Compared Decision Tree, Gradient Boosting, and Random Forest classifiers with
-          hyperparameter tuning. Random Forest was selected as the final model, reaching
-          89.54% validation accuracy with the strongest balance of precision, recall, and F1-score.
-        </p>
-        <p class="show-result">Key finding:Completed Degree was the most influential feature, followed by University Degree Score and Age.</p>
         <p class="show-stack">Python &middot; scikit-learn &middot; Random Forest &middot; classification &middot; feature importance</p>
         <div class="show-links">
+          <button type="button" class="show-open" aria-haspopup="dialog">Details</button>
           <a href="https://github.com/lenaAlenazi/Bootcamp-SDAIA-T5" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <!-- full description: shown in the pop-up window -->
+        <div class="show-more" hidden>
+          <p class="show-desc">
+            Compared Decision Tree, Gradient Boosting, and Random Forest classifiers with
+            hyperparameter tuning. Random Forest was selected as the final model, reaching
+            89.54% validation accuracy with the strongest balance of precision, recall, and F1-score.
+          </p>
+          <p class="show-result">Key finding:Completed Degree was the most influential feature, followed by University Degree Score and Age.</p>
         </div>
       </article>
 
-      <article class="show-card glass reveal">
+      <article class="show-card glass reveal" id="p-06" data-3d="browser" data-color="mist">
         <span class="bb"><i></i><i></i><i></i><i></i></span>
         <div class="show-media" role="img" aria-label="Quote Web Project preview"><div class="img m6"></div></div>
         <p class="show-id">P-06 / TEAM PROJECT</p>
         <h3 class="show-title">Quote Web Project</h3>
-        <p class="show-desc">
-          A full web app for creating and browsing quotes — home, add-quote, and
-          browse pages — built as a team for the IT271 course.
-        </p>
         <p class="show-stack">HTML &middot; CSS &middot; JavaScript &middot; PHP &middot; Database</p>
         <div class="show-links">
+          <button type="button" class="show-open" aria-haspopup="dialog">Details</button>
           <a href="https://github.com/lenaAlenazi/Quote-WebProject" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <!-- full description: shown in the pop-up window -->
+        <div class="show-more" hidden>
+          <p class="show-desc">
+            A full web app for creating and browsing quotes — home, add-quote, and
+            browse pages — built as a team for the IT271 course.
+          </p>
         </div>
       </article>
     </div>
@@ -443,10 +483,27 @@
 
 </main>
 
+<!-- Project details pop-up (filled by projects3d.js from the clicked card) -->
+<dialog class="project-modal" id="projectModal" aria-labelledby="pmTitle">
+  <button class="map-close pm-close" type="button" id="pmClose">[ CLOSE ]</button>
+  <div class="pm-inner">
+    <div class="pm-media" id="pmMedia"></div>
+    <div class="pm-body">
+      <p class="pm-id" id="pmId"></p>
+      <h3 class="pm-title" id="pmTitle"></h3>
+      <div class="pm-text" id="pmText"></div>
+      <p class="pm-label">Stack</p>
+      <p class="pm-stack" id="pmStack"></p>
+      <div class="show-links pm-links" id="pmLinks"></div>
+    </div>
+  </div>
+</dialog>
+
 <footer>
   <p>&copy; 2026 LENA ALENAZI</p>
 </footer>
 
 <script src="script.js"></script>
+<script src="projects3d.js"></script>
 </body>
 </html>

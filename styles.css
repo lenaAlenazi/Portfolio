@@ -1284,3 +1284,250 @@ footer .hex-row span::before {
   background-repeat: no-repeat !important;
   filter: none !important;
 }
+
+/* ==========================================================
+   04 / WORK — 3D project orbit
+   ========================================================== */
+.work-stage {
+  position: relative;
+  height: clamp(340px, 50vw, 520px);
+  margin-bottom: clamp(40px, 6vw, 64px);
+  background:
+    radial-gradient(ellipse 55% 50% at 50% 62%, rgba(143,178,207,0.12), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 85% 10%, rgba(255,205,150,0.08), transparent 70%),
+    rgba(255,255,255,0.025);
+  cursor: grab;
+  touch-action: pan-y;          /* vertical swipe still scrolls the page */
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s, opacity 0.8s ease, transform 0.8s ease;
+}
+.work-stage.is-hovering { cursor: pointer; }
+.work-stage.is-dragging { cursor: grabbing; }
+.work-stage:focus-visible {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue), 0 0 26px var(--glow);
+}
+.work-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stage-hud {
+  position: absolute;
+  top: 14px;
+  margin: 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--text-soft);
+  pointer-events: none;
+}
+.stage-hud--tl { left: 18px; }
+.stage-hud--tr { right: 18px; }
+.stage-hud .hint-touch { display: none; }
+@media (hover: none) {
+  .stage-hud .hint-fine { display: none; }
+  .stage-hud .hint-touch { display: inline; }
+}
+
+.stage-readout {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  max-width: min(420px, 70%);
+  padding: 10px 14px 11px;
+  background: rgba(35, 38, 42, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-left: 1px solid var(--blue);
+  pointer-events: none;
+}
+.stage-readout p { margin: 0; }
+.readout-id {
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  color: var(--blue);
+}
+.readout-title {
+  font-family: var(--round);
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  margin-top: 2px !important;
+}
+.readout-stack {
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .stage-hud { font-size: 0.54rem; top: 10px; }
+  .stage-hud--tl { left: 12px; }
+  .stage-hud--tr { right: 12px; }
+  .stage-readout { left: 10px; right: 10px; bottom: 10px; max-width: none; padding: 8px 12px; }
+  .readout-title { font-size: 0.8rem; }
+}
+
+/* card the orbit jumps to: glow + selector corners */
+.show-card.is-target {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px rgba(143,178,207,0.35), 0 0 34px rgba(143,178,207,0.22);
+}
+.show-card.is-target .bb { opacity: 1; animation: targetPulse 0.8s ease-in-out 3; }
+@keyframes targetPulse { 50% { opacity: 0.25; } }
+
+/* 3D tilt glare (tilt itself is set by projects3d.js) */
+.show-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.10), transparent 45%);
+  transition: opacity 0.3s;
+  z-index: 3;
+}
+.show-card:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .show-card.is-target .bb { animation: none; }
+}
+
+/* ==========================================================
+   Project details pop-up
+   ========================================================== */
+.show-more { display: none; }
+
+.show-links { align-items: baseline; flex-wrap: wrap; }
+.show-open {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--blue);
+  padding: 0 0 2px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.show-open::after { content: " +"; }
+.show-open:hover, .show-open:focus-visible { color: var(--white); border-color: var(--white); outline: none; }
+.show-card .show-media { cursor: zoom-in; }
+
+.project-modal {
+  width: min(940px, calc(100vw - 32px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  overflow: visible;
+}
+.project-modal::backdrop {
+  background: rgba(18, 20, 23, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.project-modal[open] { animation: pmIn 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.project-modal[open]::backdrop { animation: pmFade 0.4s ease; }
+@keyframes pmIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
+@keyframes pmFade { from { opacity: 0; } }
+
+.pm-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(20px, 3vw, 34px);
+  align-items: start;
+  max-height: min(86vh, 760px);
+  overflow-y: auto;
+  padding: clamp(20px, 3vw, 32px);
+  background:
+    radial-gradient(ellipse 90% 70% at 80% 10%, rgba(143,178,207,0.16), transparent 60%),
+    linear-gradient(165deg, rgba(35,38,42,0.97) 0%, rgba(46,58,68,0.96) 60%, rgba(48,47,41,0.97) 100%);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 0 40px rgba(143,178,207,0.12), 0 30px 80px rgba(0,0,0,0.45);
+}
+
+.pm-close {
+  z-index: 2;
+  top: 14px;
+  right: 16px;
+  background: rgba(30, 32, 36, 0.8);
+}
+
+.pm-media .show-media { margin: 0; cursor: default; border: 1px solid var(--hairline-soft); }
+.pm-body { padding-top: 34px; }
+
+.pm-id {
+  font-size: 0.64rem;
+  letter-spacing: 0.24em;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+.pm-title {
+  font-family: var(--round);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+.pm-text .show-desc {
+  font-size: 0.84rem;
+  line-height: 1.85;
+  color: var(--text-soft);
+}
+.pm-text .show-result {
+  margin: 16px 0 0;
+  padding-left: 12px;
+  border-left: 1px solid var(--blue);
+  color: var(--text);
+  font-size: 0.82rem;
+}
+.pm-label {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--hairline-soft);
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+.pm-stack {
+  margin-top: 6px;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.8;
+}
+.pm-links { margin-top: 22px; }
+
+@media (max-width: 700px) {
+  .pm-inner { grid-template-columns: 1fr; max-height: 88vh; padding: 16px; }
+  .pm-close { top: 24px; right: 26px; }
+  .pm-body { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-modal[open], .project-modal[open]::backdrop { animation: none; }
+}
+
+/* Card grid hidden: the 3D orbit + pop-up show the projects */
+.showcase-grid[hidden] { display: none; }
+.work-stage.is-alone { margin-bottom: 0; }
+@media (max-width: 640px) {
+  .stage-hud--tl { display: none; }   /* keeps the top hint from overlapping on phones */
+}
