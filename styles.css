@@ -1682,17 +1682,47 @@ footer .hex-row span::before {
   .tl-item.open .tl-node { animation: none; }
 }
 
-/* Skill badges (logos) */
-.badge-row {
+/* Skill tags — glowing monospace nodes, tinted per group */
+.skill-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 9px;
 }
-.skill-badge {
-  height: 26px;
-  border-radius: 5px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s ease;
+.skill-tag {
+  position: relative;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  padding: 6px 13px 6px 25px;
+  border: 1px solid color-mix(in srgb, var(--acc) 40%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--acc) 8%, rgba(255, 255, 255, 0.02));
+  transition: transform 0.22s ease, border-color 0.22s ease,
+    background 0.22s ease, box-shadow 0.22s ease;
 }
-.skill-badge:hover { transform: translateY(-2px); }
+/* gem marker */
+.skill-tag::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  background: var(--acc);
+  transform: rotate(45deg);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--acc) 75%, transparent);
+  transition: box-shadow 0.22s ease, transform 0.22s ease;
+}
+.skill-tag:hover {
+  transform: translateY(-2px);
+  border-color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 17%, rgba(255, 255, 255, 0.03));
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--acc) 24%, transparent);
+}
+.skill-tag:hover::before {
+  transform: rotate(135deg) scale(1.15);
+  box-shadow: 0 0 11px var(--acc);
+}
 
