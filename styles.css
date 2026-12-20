@@ -273,8 +273,21 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--display);
   font-weight: 700;
   font-size: clamp(4rem, 13vw, 8.5rem);
-  color: var(--white);
-  text-shadow: 0 2px 40px rgba(0,0,0,0.35);
+  background: linear-gradient(100deg, #ffffff 0%, #ffffff 42%, #E8CFA6 50%, #ffffff 58%, #ffffff 100%);
+  background-size: 250% 100%;
+  background-position: 150% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 40px rgba(0,0,0,0.45));
+  animation: nameShine 6.5s ease-in-out infinite;
+}
+
+@keyframes nameShine {
+  0%   { background-position: 150% 0; }
+  55%  { background-position: -50% 0; }
+  100% { background-position: -50% 0; }
 }
 
 .logo-last {
@@ -674,56 +687,116 @@ section { padding: clamp(80px, 12vw, 130px) 0; }
 }
 
 /* ---------- Interactive timeline ---------- */
+/* Vertical CI/CD pipeline — stages down a pipe, with build-flow + status */
 .timeline {
   position: relative;
-  max-width: 760px;
+  max-width: 720px;
   margin: 0 auto;
-  padding-left: 34px;
 }
 
-/* the spine */
-.timeline::before {
+.tl-track {
+  position: relative;
+  padding-left: 42px;
+}
+
+/* the pipe */
+.tl-track::before {
   content: "";
   position: absolute;
   left: 7px;
   top: 6px;
   bottom: 6px;
-  width: 1px;
-  background: linear-gradient(180deg, var(--blue) 0%, var(--hairline-soft) 100%);
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--blue) 0%, var(--blue-deep) 50%, var(--hairline-soft) 100%);
+  opacity: 0.6;
+}
+
+/* glowing build packet flowing down the pipe */
+.tl-track::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0;
+  width: 7px;
+  height: 44px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, transparent, var(--blue) 45%, #eaf3fb 50%, var(--blue) 55%, transparent);
+  box-shadow: 0 0 14px var(--glow);
+  animation: pipeFlow 4.2s linear infinite;
+}
+
+@keyframes pipeFlow {
+  0%   { top: 0; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: calc(100% - 44px); opacity: 0; }
 }
 
 .tl-item {
   position: relative;
-  padding: 0 0 34px 30px;
+  padding: 0 0 32px 30px;
 }
 
 .tl-item:last-child { padding-bottom: 0; }
 
-/* node crosshair on the spine */
+/* stage marker on the pipe — passed stage shows a check */
 .tl-node {
   position: absolute;
-  left: -34px;
-  top: 3px;
-  width: 16px;
-  height: 16px;
-  border: 1px solid var(--hairline);
+  left: -42px;
+  top: 1px;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--blue);
   border-radius: 50%;
-  background: rgba(30,32,36,0.9);
+  background: #141922;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
   transition: box-shadow 0.25s, border-color 0.25s, background 0.25s;
 }
 
-.tl-item.open .tl-node,
-.tl-item:hover .tl-node {
+.tl-node::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  margin-top: -2px;
+  border: solid var(--blue);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.tl-item:hover .tl-node { box-shadow: 0 0 16px var(--glow); }
+
+/* current / most-recent stages = "running": filled + pulsing, no check */
+.tl-item.open .tl-node {
   border-color: var(--blue);
   background: var(--blue-deep);
-  box-shadow: 0 0 16px var(--glow);
+  animation: stageRunning 2.4s ease-in-out infinite;
+}
+
+.tl-item.open .tl-node::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: #eaf3fb;
+  transform: none;
+}
+
+@keyframes stageRunning {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(143,178,207,0.5); }
+  50%      { box-shadow: 0 0 0 8px rgba(143,178,207,0); }
 }
 
 .tl-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 16px;
+  align-items: center;
+  gap: 6px 14px;
   width: 100%;
   text-align: left;
   background: none;
@@ -733,25 +806,45 @@ section { padding: clamp(80px, 12vw, 130px) 0; }
   padding: 0;
 }
 
+/* CI status pill */
+.tl-head::before {
+  content: "\2713 passed";
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage);
+  border: 1px solid var(--hairline-soft);
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.tl-item.open .tl-head::before {
+  content: "\25CF running";
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
 .tl-year {
   font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
   color: var(--blue);
-  min-width: 92px;
+  min-width: 108px;
 }
 
 .tl-title {
   font-family: var(--round);
   font-weight: 500;
   font-size: 1rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
 }
 
 .tl-org {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--text-soft);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
 }
 
 .tl-head::after {
@@ -759,7 +852,7 @@ section { padding: clamp(80px, 12vw, 130px) 0; }
   margin-left: auto;
   font-family: var(--mono);
   color: var(--text-soft);
-  transition: transform 0.25s, color 0.25s;
+  transition: color 0.25s;
 }
 
 .tl-item.open .tl-head::after { content: "\2212"; color: var(--blue); }
@@ -772,20 +865,21 @@ section { padding: clamp(80px, 12vw, 130px) 0; }
 }
 
 .tl-item.open .tl-detail {
-  max-height: 320px;
+  max-height: 360px;
   opacity: 1;
   margin-top: 12px;
 }
 
 .tl-detail p {
   font-size: 0.82rem;
+  line-height: 1.65;
   color: var(--text-soft);
   max-width: 60ch;
 }
 
 .tl-detail .tl-tags {
   margin-top: 10px;
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-soft);
@@ -1576,5 +1670,22 @@ footer .hex-row span::before {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-logo { transition: none; }
+  .logo-first { animation: none; background-position: 50% 0; }
+  .tl-track::after { animation: none; display: none; }
+  .tl-item.open .tl-node { animation: none; }
 }
+
+/* Skill badges (logos) */
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.skill-badge {
+  height: 26px;
+  border-radius: 5px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease;
+}
+.skill-badge:hover { transform: translateY(-2px); }
 
