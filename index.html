@@ -8,11 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Quicksand:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta name="theme-color" content="#201C18">
 </head>
 <body>
 
 <nav class="nav">
-  <a class="nav-mark" href="#top">Lena <span class="script-accent">Alenazi</span></a>
+  <a class="nav-mark" href="#top"><img class="nav-logo" src="assets/logo.svg" alt="" width="26" height="26">Lena <span class="script-accent">Alenazi</span></a>
   <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav">
     <span></span><span></span><span></span>
   </button>
@@ -33,8 +35,9 @@
   <div class="hero-photo"></div>
   <div class="hero-haze"></div>
   <div class="hero-glow"></div>
+  <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
   <div class="hero-grain"></div>
-  <h1 class="hero-logo">
+  <h1 class="hero-logo" id="heroLogo">
     <span class="logo-first">Lena</span>
     <span class="logo-last">Alenazi</span>
   </h1>
@@ -90,11 +93,11 @@
         <span class="tl-node"></span>
         <button class="tl-head" aria-expanded="false">
           <span class="tl-year">Jun&ndash;Aug 2022</span>
-          <span class="tl-title">IoT Engineer Intern (COOP) </span>
+          <span class="tl-title">IoT Engineer Intern (COOP)</span>
           <span class="tl-org">Smart Methods</span>
         </button>
         <div class="tl-detail">
-          <p>Built a web-based robotic control interface with the Web Serial API for real-time robotic-arm operation, and a data-collection system storing sensor readings in MySQL through a PHP backend.</p>
+          <p>Built a web-based robotic-arm control interface with the Web Serial API for real-time operation, plus a sensor data pipeline storing readings in MySQL through a PHP backend.</p>
           <p class="tl-tags">Web Serial API &middot; PHP &middot; MySQL &middot; robotics</p>
         </div>
       </div>
@@ -102,40 +105,76 @@
       <div class="tl-item reveal">
         <span class="tl-node"></span>
         <button class="tl-head" aria-expanded="false">
-          <span class="tl-year">2023</span>
+          <span class="tl-year">2019 &ndash; 2023</span>
           <span class="tl-title">B.Sc. Information Technology</span>
           <span class="tl-org">Qassim University</span>
         </button>
         <div class="tl-detail">
-          <p>Graduated with a Bachelor's degree in Information Technology.</p>
+          <p>Bachelor of Science in Information Technology, graduated with Second Class Honors &mdash; the foundation for everything that followed.</p>
         </div>
       </div>
 
       <div class="tl-item reveal">
         <span class="tl-node"></span>
         <button class="tl-head" aria-expanded="false">
-          <span class="tl-year">2024</span>
-          <span class="tl-title">Bootcamps &amp; Certifications</span>
-          <span class="tl-org">SDAIA T5 &middot; AWS Cloud &middot; Google Data Analysis </span>
+          <span class="tl-year">Feb 2024</span>
+          <span class="tl-title">Google Data Analytics Specialization</span>
+          <span class="tl-org">Google</span>
         </button>
         <div class="tl-detail">
-          <p>Intensive upskilling in data and cloud: 
-            the SDAIA T5 Data Science &amp; AI bootcamp (capstone: GreenGuard),
-            plus SDA Cloud & 
-            Data and analytics certifications.</p>
-          <p class="tl-tags">SDAIA T5 Bootcamp &middot; AWS Data Engineer Associate Bootcamp &middot; AWS Cloud Practitioner certification &middot; Google Data Analytics certification &middot; STC Data Analysis virtual work experience</p>
+          <p>Professional certificate across the full analytics workflow &mdash; data cleaning, analysis, SQL, and visualization.</p>
+          <p class="tl-tags">SQL &middot; data cleaning &middot; visualization</p>
         </div>
       </div>
 
       <div class="tl-item reveal">
         <span class="tl-node"></span>
         <button class="tl-head" aria-expanded="false">
-          <span class="tl-year">Mar&ndash;Sep 2025</span>
-          <span class="tl-title">Data Analyst Intern</span>
-          <span class="tl-org">Ministry of Communication &amp; Information Technology</span>
+          <span class="tl-year">Mar &ndash; Jun 2024</span>
+          <span class="tl-title">Data Science &amp; AI (T5) Bootcamp</span>
+          <span class="tl-org">SDAIA / Tuwaiq Academy</span>
         </button>
         <div class="tl-detail">
-          <p>Designed interactive dashboards visualizing digital-transformation metrics across national initiatives, benchmarked emerging technologies against government digital strategy, and prepared analytical reports for stakeholder workshops and executive presentations.</p>
+          <p>Intensive bootcamp in data science, machine learning, and AI. Capstone: GreenGuard, an on-device plant-disease-detection robot &mdash; and the award-winning CLQC deep-learning paper, later published by Springer.</p>
+          <p class="tl-tags">Python &middot; machine learning &middot; deep learning &middot; capstone</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <span class="tl-node"></span>
+        <button class="tl-head" aria-expanded="false">
+          <span class="tl-year">Nov 2024</span>
+          <span class="tl-title">AWS Certified Cloud Practitioner</span>
+          <span class="tl-org">Amazon Web Services</span>
+        </button>
+        <div class="tl-detail">
+          <p>Foundational AWS certification &mdash; cloud concepts, core services, security, architecture, pricing, and support.</p>
+          <p class="tl-tags">AWS &middot; cloud fundamentals</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <span class="tl-node"></span>
+        <button class="tl-head" aria-expanded="false">
+          <span class="tl-year">Dec 2024 &ndash; Jan 2025</span>
+          <span class="tl-title">AWS Data Engineering Associate Bootcamp</span>
+          <span class="tl-org">Saudi Digital Academy</span>
+        </button>
+        <div class="tl-detail">
+          <p>Hands-on data-engineering track on AWS &mdash; building and operating cloud data pipelines and analytics services.</p>
+          <p class="tl-tags">AWS &middot; data pipelines &middot; cloud analytics</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <span class="tl-node"></span>
+        <button class="tl-head" aria-expanded="false">
+          <span class="tl-year">Mar &ndash; Sep 2025</span>
+          <span class="tl-title">Data Analyst Intern (Tamheer)</span>
+          <span class="tl-org">Ministry of Communications &amp; Information Technology</span>
+        </button>
+        <div class="tl-detail">
+          <p>Built interactive dashboards tracking digital-transformation KPIs for national initiatives, and prepared benchmarking reports and executive presentations for stakeholder workshops.</p>
           <p class="tl-tags">Power BI &middot; benchmarking &middot; data-driven strategy</p>
         </div>
       </div>
@@ -143,12 +182,12 @@
       <div class="tl-item reveal">
         <span class="tl-node"></span>
         <button class="tl-head" aria-expanded="false">
-          <span class="tl-year">Nov 2025&ndash;Jan 2026</span>
+          <span class="tl-year">Nov 2025 &ndash; Jan 2026</span>
           <span class="tl-title">Junior Business Solutions Analyst</span>
-          <span class="tl-org">EJADA</span>
+          <span class="tl-org">EJADA &middot; Enjaz project</span>
         </button>
         <div class="tl-detail">
-          <p>Developed Oracle BI reports and optimized ERP configurations with SQL Fusion Reports and Value Sets, contributed to the Enjaz project by validating technical requirements and improving dashboard performance, and translated business requirements into scalable reporting solutions with cross-functional teams.</p>
+          <p>Developed Oracle BI reports and optimized ERP configurations with SQL, Fusion Reports and Value Sets, and validated technical requirements for the Enjaz project dashboards.</p>
           <p class="tl-tags">Oracle BI &middot; ERP &middot; SQL &middot; reporting</p>
         </div>
       </div>
@@ -156,13 +195,26 @@
       <div class="tl-item open reveal">
         <span class="tl-node"></span>
         <button class="tl-head" aria-expanded="true">
-          <span class="tl-year">Mar 2026&ndash;Present</span>
-          <span class="tl-title"> Data Analysis | DevOps </span>
-          <span class="tl-org">MyTM</span>
+          <span class="tl-year">Mar 2026 &ndash; Present</span>
+          <span class="tl-title">DevOps Engineer</span>
+          <span class="tl-org">MyTM &middot; Fintech</span>
         </button>
         <div class="tl-detail">
-          <p>Working across private-cloud collaboration platforms, Linux administration, CI/CD pipelines, containerized microservices, and cloud analytics </p>
-          <p class="tl-tags">Docker &middot; Linux &middot; Kubernetes &middot; CI/CD &middot; cloud </p>
+          <p>Building and maintaining GitLab CI/CD pipelines for 6&ndash;8 microservices with controlled dev&rarr;staging&rarr;production promotion, deploying Dockerized services behind an Nginx/TLS reverse proxy, and running a Kubernetes (RKE2) cluster with HAProxy + Keepalived for a fintech lending platform.</p>
+          <p class="tl-tags">GitLab CI/CD &middot; Docker &middot; Kubernetes (RKE2) &middot; Nginx/TLS &middot; Linux</p>
+        </div>
+      </div>
+
+      <div class="tl-item open reveal">
+        <span class="tl-node"></span>
+        <button class="tl-head" aria-expanded="true">
+          <span class="tl-year">Oct 2026</span>
+          <span class="tl-title">Google Cloud Associate Engineer Bootcamp</span>
+          <span class="tl-org">Tuwaiq Academy &middot; 80h</span>
+        </button>
+        <div class="tl-detail">
+          <p>Most recent training &mdash; an 80-hour Google Cloud Associate Cloud Engineer bootcamp: deploying, operating, and securing workloads on GCP.</p>
+          <p class="tl-tags">Google Cloud &middot; deployment &middot; operations &middot; security</p>
         </div>
       </div>
     </div>
@@ -471,6 +523,7 @@
       <h2 class="connect-title">Let's talk</h2>
       <p>Open to conversations about data, machine learning, and things worth building.</p>
       <div class="connect-links">
+        <a class="tag-link tag-link--cv" href="assets/Lena_Alenazi_CV.pdf" download="Lena_Alenazi_CV.pdf">&#8595; Download CV</a>
         <a class="tag-link" href="https://www.linkedin.com/in/lena-alenazi/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="tag-link" href="mailto:lena.a.alenazi@gmail.com">Email</a>
         <a class="tag-link" href="https://github.com/lenaAlenazi" target="_blank" rel="noopener">GitHub</a>
@@ -504,6 +557,7 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="hero-fx.js"></script>
 <script src="projects3d.js"></script>
 </body>
 </html>
