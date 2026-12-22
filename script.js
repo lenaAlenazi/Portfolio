@@ -63,6 +63,63 @@ if (mapShell && mapPanel && mapDetail) {
   });
 }
 
+/* Experience map: same interaction as the operations map, but each node
+   pops up a role with its date, company-logo badge and impact lines. */
+const xpShell = document.getElementById('xpShell');
+const xpPanel = document.getElementById('xpPanel');
+const xpDetail = document.getElementById('xpDetail');
+
+if (xpShell && xpPanel && xpDetail) {
+  const xpDate = document.getElementById('xpDate');
+  const xpTitle = document.getElementById('xpTitle');
+  const xpOrg = document.getElementById('xpOrg');
+  const xpLogo = document.getElementById('xpLogo');
+  const xpLines = document.getElementById('xpLines');
+  const xpClose = document.getElementById('xpClose');
+  let lastXp = null;
+
+  const openXp = (btn) => {
+    xpPanel.style.transformOrigin = `${btn.style.left} ${btn.style.top}`;
+    xpDate.textContent = btn.dataset.date;
+    xpTitle.textContent = btn.dataset.title;
+    xpOrg.textContent = btn.dataset.org;
+    xpLogo.innerHTML = '';
+    if (btn.dataset.logo) {
+      const img = document.createElement('img');
+      img.src = btn.dataset.logo;
+      img.alt = (btn.dataset.company || '') + ' logo';
+      img.loading = 'lazy';
+      xpLogo.appendChild(img);
+    }
+    xpLines.innerHTML = '';
+    btn.dataset.lines.split('|').forEach((line) => {
+      const li = document.createElement('li');
+      li.textContent = line;
+      xpLines.appendChild(li);
+    });
+    lastXp = btn;
+    xpShell.classList.add('zoomed');
+    document.documentElement.classList.add('scroll-locked');
+    requestAnimationFrame(() => xpDetail.classList.add('open'));
+    xpClose.focus();
+  };
+
+  const closeXp = () => {
+    xpDetail.classList.remove('open');
+    xpShell.classList.remove('zoomed');
+    document.documentElement.classList.remove('scroll-locked');
+    if (lastXp) lastXp.focus();
+  };
+
+  xpShell.querySelectorAll('.map-node').forEach((btn) => {
+    btn.addEventListener('click', () => openXp(btn));
+  });
+  xpClose.addEventListener('click', closeXp);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && xpShell.classList.contains('zoomed')) closeXp();
+  });
+}
+
 /* Timeline: click a milestone header to expand/collapse its detail. */
 document.querySelectorAll('.tl-item .tl-head').forEach((head) => {
   head.addEventListener('click', () => {

@@ -128,6 +128,48 @@
       return s;
     },
 
+    /* P-07 Grafana Monitoring — a dashboard screen with a rising line graph */
+    monitor() {
+      const s = [];
+      loop([[-1, -0.55, 0], [1, -0.55, 0], [1, 0.75, 0], [-1, 0.75, 0]], s);
+      loop([[-0.85, -0.4, 0.02], [0.85, -0.4, 0.02], [0.85, 0.6, 0.02], [-0.85, 0.6, 0.02]], s);
+      s.push([[0, -0.55, 0], [0, -0.85, 0]]);
+      loop([[-0.35, -0.95, 0], [0.35, -0.95, 0], [0.25, -0.85, 0], [-0.25, -0.85, 0]], s);
+      const gx = [-0.75, -0.4, -0.1, 0.2, 0.5, 0.8];
+      const gy = [-0.15, 0.1, -0.05, 0.28, 0.14, 0.46];
+      for (let i = 0; i < gx.length - 1; i++) s.push([[gx[i], gy[i], 0.04], [gx[i + 1], gy[i + 1], 0.04]]);
+      [-0.6, -0.3, 0].forEach((x, i) => box(x - 0.06, x + 0.06, -0.38, -0.38 + 0.12 * (i + 1), 0.03, 0.05, s));
+      return s;
+    },
+
+    /* P-08 Kubernetes Multi-Master HA — a load balancer over three master nodes */
+    cluster() {
+      const s = [];
+      box(-0.22, 0.22, 0.55, 0.95, -0.2, 0.2, s);
+      const xs = [-0.7, 0, 0.7];
+      xs.forEach(x => {
+        box(x - 0.26, x + 0.26, -0.3, 0.22, -0.26, 0.26, s);
+        s.push([[0, 0.55, 0], [x, 0.22, 0]]);
+      });
+      s.push([[-0.7, -0.3, 0], [0.7, -0.3, 0]]);
+      xs.forEach(x => {
+        s.push([[x, -0.3, 0], [x, -0.6, 0]]);
+        loop(ring(5, a => [x + Math.cos(a) * 0.12, -0.74 + Math.sin(a) * 0.12, 0]), s);
+      });
+      return s;
+    },
+
+    /* P-09 Zero Trust — a shield with a keyhole */
+    shield() {
+      const s = [];
+      const pts = [[0, 0.9, 0], [0.72, 0.55, 0], [0.72, -0.1, 0], [0, -0.95, 0], [-0.72, -0.1, 0], [-0.72, 0.55, 0]];
+      loop(pts, s);
+      loop(pts.map(p => [p[0] * 0.74, p[1] * 0.74, 0.03]), s);
+      loop(ring(12, a => [Math.cos(a) * 0.16, 0.16 + Math.sin(a) * 0.16, 0.05]), s);
+      s.push([[0, 0.02, 0.05], [0, -0.42, 0.05]]);
+      return s;
+    },
+
     /* fallback for any new card — octahedron gem */
     gem(r = 1) {
       const p = [[r, 0, 0], [-r, 0, 0], [0, r, 0], [0, -r, 0], [0, 0, r], [0, 0, -r]];

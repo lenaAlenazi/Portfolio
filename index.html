@@ -36,8 +36,7 @@
     <li><a href="#about">About</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#education">Education</a></li>
-    <li><a href="#capabilities">Capabilities</a></li>
-    <li><a href="#work">Work</a></li>
+    <li><a href="#work">Projects</a></li>
     <li><a href="#certifications">Certifications</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#connect">Connect</a></li>
@@ -105,61 +104,53 @@
       <span class="section-rule"></span>
     </div>
 
-    <div class="timeline">
-     <div class="tl-track">
-      <div class="tl-item reveal">
-        <span class="tl-node"></span>
-        <button class="tl-head" aria-expanded="false">
-          <span class="tl-year">Jun&ndash;Aug 2022</span>
-          <span class="tl-title">IoT Engineer Intern (COOP)</span>
-          <span class="tl-org">Smart Methods</span>
+    <div class="map-shell reveal" id="xpShell">
+      <div class="map-panel frame" id="xpPanel"><span class="tick"></span>
+        <button class="map-node" style="left:21%; top:33%" data-node="01"
+          data-date="Jun&ndash;Aug 2022" data-logo="assets/logos/smartmethods.png" data-company="Smart Methods"
+          data-title="IoT Engineer Intern &middot; COOP" data-org="Smart Methods"
+          data-lines="Built a web-based robotic-arm control interface with the Web Serial API for real-time operation.|Created a sensor-data pipeline storing readings in MySQL through a PHP backend.|Stack: Web Serial &middot; PHP &middot; MySQL &middot; Robotics">
+          <span class="ring"></span><span class="node-tag">Smart Methods</span>
         </button>
-        <div class="tl-detail">
-          <p>Built a web-based robotic-arm control interface with the Web Serial API for real-time operation, plus a sensor data pipeline storing readings in MySQL through a PHP backend.</p>
-          <p class="tl-tags">Web Serial API &middot; PHP &middot; MySQL &middot; robotics</p>
-        </div>
+        <button class="map-node" style="left:44%; top:63%" data-node="02"
+          data-date="Mar &ndash; Sep 2025" data-logo="assets/logos/mcit.png" data-company="MCIT"
+          data-title="Data Analyst Intern &middot; Tamheer" data-org="Ministry of Communications &amp; Information Technology"
+          data-lines="Supported the Adoption of Technology &amp; Growth Department under the Technology Agency in accelerating technology adoption and identifying emerging technologies, including AI, across sectors.|Maintained structured databases of AI technology companies and solution providers used for analysis and outreach.|Supported project documentation &mdash; proposal review, terms and tender documents, and a project risk plan.|Assisted in preparing a specialized report exploring the potential of Agentic AI for emerging-technology adoption.|Gained hands-on exposure to large-scale digital-transformation initiatives across the sports sector and beyond, strengthening data analysis, stakeholder engagement and strategic reporting.|Stack: Power BI &middot; Data analysis &middot; Strategic reporting">
+          <span class="ring"></span><span class="node-tag">MCIT</span>
+        </button>
+        <button class="map-node" style="left:67%; top:29%" data-node="03"
+          data-date="Nov 2025 &ndash; Jan 2026" data-logo="assets/logos/ejada.png" data-company="EJADA"
+          data-title="Junior Business Solutions Analyst" data-org="EJADA &middot; Enjaz project"
+          data-lines="Developed Oracle BI reports and optimized ERP configurations with SQL, Fusion Reports &amp; Value Sets.|Validated technical requirements for the Enjaz project dashboards.|Stack: Oracle BI &middot; ERP &middot; SQL &middot; Reporting">
+          <span class="ring"></span><span class="node-tag">EJADA</span>
+        </button>
+        <button class="map-node" style="left:82%; top:62%" data-node="04"
+          data-date="Mar 2026 &ndash; Present" data-logo="assets/logos/mytm.png" data-company="MyTM"
+          data-title="DevOps Engineer" data-org="MyTM &middot; Fintech"
+          data-lines="Design, build and maintain CI/CD pipelines to automate build, test and deployment.|Integrate code-quality and security scanning into pipelines to catch issues before release.|Containerize applications with Docker and manage images through a private registry.|Deploy and operate Kubernetes clusters.|Manage secure access to infrastructure using VPN, identity-based access and least-privilege permissions.|Collaborate with developers to resolve build, environment and deployment issues.|Stack: GitLab CI/CD &middot; Docker &middot; Kubernetes &middot; Linux">
+          <span class="ring"></span><span class="node-tag">MyTM &middot; Now</span>
+        </button>
       </div>
 
-      <div class="tl-item reveal">
-        <span class="tl-node"></span>
-        <button class="tl-head" aria-expanded="false">
-          <span class="tl-year">Mar &ndash; Sep 2025</span>
-          <span class="tl-title">Data Analyst Intern (Tamheer)</span>
-          <span class="tl-org">Ministry of Communications &amp; Information Technology</span>
-        </button>
-        <div class="tl-detail">
-          <p>Built interactive dashboards tracking digital-transformation KPIs for national initiatives, and prepared benchmarking reports and executive presentations for stakeholder workshops.</p>
-          <p class="tl-tags">Power BI &middot; benchmarking &middot; data-driven strategy</p>
+      <div class="map-detail xp-detail" id="xpDetail" role="dialog" aria-modal="false" aria-labelledby="xpTitle">
+        <button class="map-close" id="xpClose">[ CLOSE ]</button>
+        <div class="xp-head">
+          <span class="xp-logo" id="xpLogo"></span>
+          <div class="xp-head-text">
+            <p class="detail-id" id="xpDate"></p>
+            <h3 id="xpTitle"></h3>
+            <p class="xp-org" id="xpOrg"></p>
+          </div>
         </div>
+        <ul id="xpLines"></ul>
       </div>
-
-      <div class="tl-item reveal">
-        <span class="tl-node"></span>
-        <button class="tl-head" aria-expanded="false">
-          <span class="tl-year">Nov 2025 &ndash; Jan 2026</span>
-          <span class="tl-title">Junior Business Solutions Analyst</span>
-          <span class="tl-org">EJADA &middot; Enjaz project</span>
-        </button>
-        <div class="tl-detail">
-          <p>Developed Oracle BI reports and optimized ERP configurations with SQL, Fusion Reports and Value Sets, and validated technical requirements for the Enjaz project dashboards.</p>
-          <p class="tl-tags">Oracle BI &middot; ERP &middot; SQL &middot; reporting</p>
-        </div>
-      </div>
-
-      <div class="tl-item open reveal">
-        <span class="tl-node"></span>
-        <button class="tl-head" aria-expanded="true">
-          <span class="tl-year">Mar 2026 &ndash; Present</span>
-          <span class="tl-title">DevOps Engineer</span>
-          <span class="tl-org">MyTM &middot; Fintech</span>
-        </button>
-        <div class="tl-detail">
-          <p>Building and maintaining GitLab CI/CD pipelines for 6&ndash;8 microservices with controlled dev&rarr;staging&rarr;production promotion, deploying Dockerized services behind an Nginx/TLS reverse proxy, and running a Kubernetes (RKE2) cluster with HAProxy + Keepalived for a fintech lending platform.</p>
-          <p class="tl-tags">GitLab CI/CD &middot; Docker &middot; Kubernetes (RKE2) &middot; Nginx/TLS &middot; Linux</p>
-        </div>
-      </div>
-     </div>
     </div>
+
+    <div class="map-legend reveal">
+      <span>Smart Methods</span><span>MCIT</span><span>EJADA</span><span>MyTM</span>
+    </div>
+
+    <p class="map-hint reveal">Tap a node to open the role &middot; Esc or Close to return</p>
   </div>
 </section>
 
@@ -168,8 +159,8 @@
 <section id="education">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="section-index">03 / EDUCATION &amp; TRAINING</span>
-      <h2 class="section-title">Bootcamps &amp; certifications</h2>
+      <span class="section-index">03 / EDUCATION</span>
+      <h2 class="section-title">Bootcamps</h2>
       <span class="section-rule"></span>
     </div>
 
@@ -258,71 +249,14 @@
 
 <div class="divider" role="presentation"></div>
 
-<section id="capabilities">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="section-index">04 / CAPABILITIES</span>
-      <h2 class="section-title">Operations map</h2>
-      <span class="section-rule"></span>
-    </div>
-
-    <div class="map-shell reveal" id="mapShell">
-      <div class="map-panel frame" id="mapPanel"><span class="tick"></span>
-        <!-- Nodes: edit data-* and reposition with style="left:%; top:%" -->
-        <button class="map-node" style="left:22%; top:30%" data-node="N-01"
-          data-title="Private Cloud Collaboration"
-          data-lines=" private-cloud collaboration platform|Deployment, upgrades, and operations|On-prem service reliability">
-          <span class="ring"></span><span class="node-tag">N-01 / PRIVATE CLOUD</span>
-        </button>
-        <button class="map-node" style="left:45%; top:55%" data-node="N-02"
-          data-title="Active Directory / IAM"
-          data-lines="Identity &amp; access management engineering|Active Directory architecture and policy|Access lifecycle automation">
-          <span class="ring"></span><span class="node-tag">N-02 / IAM</span>
-        </button>
-        <button class="map-node" style="left:66%; top:26%" data-node="N-03"
-          data-title="Linux Systems"
-          data-lines="Advanced Linux system administration|Hardening, monitoring, shell automation|Production incident response">
-          <span class="ring"></span><span class="node-tag">N-03 / LINUX</span>
-        </button>
-        <button class="map-node" style="left:80%; top:62%" data-node="N-04"
-          data-title="DevOps Pipelines"
-          data-lines="CI/CD design and build automation|GitLab CI pipelines">
-          <span class="ring"></span><span class="node-tag">N-04 / DEVOPS</span>
-        </button>
-        <button class="map-node" style="left:32%; top:74%" data-node="N-05"
-          data-title="Containerized Microservices"
-          data-lines="Docker-based microservice architecture|NestJS / Express services with TypeORM|Service decomposition and APIs">
-          <span class="ring"></span><span class="node-tag">N-05 / MICROSERVICES</span>
-        </button>
-        <button class="map-node" style="left:57%; top:82%" data-node="N-06"
-          data-title="Cloud Analytics"
-          data-lines="Cloud analytics architecture on AWS|Dashboarding with Power BI|Data pipelines for reporting">
-          <span class="ring"></span><span class="node-tag">N-06 / ANALYTICS</span>
-        </button>
-      </div>
-
-      <div class="map-detail" id="mapDetail" role="dialog" aria-modal="false" aria-labelledby="detailTitle">
-        <button class="map-close" id="mapClose">[ CLOSE ]</button>
-        <p class="detail-id" id="detailId"></p>
-        <h3 id="detailTitle"></h3>
-        <ul id="detailLines"></ul>
-      </div>
-    </div>
-
-    <div class="map-legend reveal">
-      <span>PRIVATE CLOUD</span><span>LINUX</span>
-      <span>DEVOPS</span><span>MICROSERVICES</span><span>ANALYTICS</span>
-    </div>
-  </div>
-</section>
 
 <div class="divider" role="presentation"></div>
 
 <section id="work">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="section-index">05 / WORK</span>
-      <h2 class="section-title">Technical showcases</h2>
+      <span class="section-index">04 / PROJECTS</span>
+      <h2 class="section-title">Projects</h2>
       <span class="section-rule"></span>
     </div>
 
@@ -459,6 +393,70 @@
           </p>
         </div>
       </article>
+
+      <article class="show-card glass reveal" id="p-07" data-3d="monitor" data-color="blue">
+        <span class="bb"><i></i><i></i><i></i><i></i></span>
+        <div class="show-media" role="img" aria-label="Grafana monitoring stack preview"><div class="img m7"></div></div>
+        <p class="show-id">P-07 / DEVOPS — OBSERVABILITY / MyTM</p>
+        <h3 class="show-title">Grafana Monitoring Stack</h3>
+        <p class="show-stack">Prometheus &middot; Grafana &middot; Alertmanager &middot; Node Exporter &middot; cAdvisor</p>
+        <div class="show-links">
+          <button type="button" class="show-open" aria-haspopup="dialog">Details</button>
+        </div>
+        <!-- full description: shown in the pop-up window -->
+        <div class="show-more" hidden>
+          <p class="show-desc">
+            Stood up monitoring for all Dev servers: Prometheus, Grafana and Alertmanager
+            on the central monitoring server, with lightweight Node Exporter and cAdvisor
+            agents on each Dev host. Built host and per-container dashboards and alerts for
+            server-down, disk and memory pressure, and restarting containers.
+          </p>
+          <p class="show-result">Access locked to the internal network / VPN, with nothing exposed to the public internet.</p>
+        </div>
+      </article>
+
+      <article class="show-card glass reveal" id="p-08" data-3d="cluster" data-color="mist">
+        <span class="bb"><i></i><i></i><i></i><i></i></span>
+        <div class="show-media" role="img" aria-label="Kubernetes multi-master HA cluster preview"><div class="img m8"></div></div>
+        <p class="show-id">P-08 / DEVOPS — KUBERNETES / MyTM</p>
+        <h3 class="show-title">Kubernetes Multi-Master HA</h3>
+        <p class="show-stack">Kubernetes &middot; kubeadm &middot; HAProxy &middot; containerd &middot; Calico &middot; etcd</p>
+        <div class="show-links">
+          <button type="button" class="show-open" aria-haspopup="dialog">Details</button>
+        </div>
+        <!-- full description: shown in the pop-up window -->
+        <div class="show-more" hidden>
+          <p class="show-desc">
+            Built a highly available Kubernetes cluster on Ubuntu with three control-plane
+            (master) nodes behind an HAProxy load balancer, so every client and node reaches
+            the API through a single load-balanced endpoint. Stacked-etcd topology with quorum
+            (odd number of masters), containerd runtime and the Calico CNI.
+          </p>
+          <p class="show-result">Verified HA by shutting a master down — the API stayed live through HAProxy and the node auto-rejoined on restart.</p>
+        </div>
+      </article>
+
+      <article class="show-card glass reveal" id="p-09" data-3d="shield" data-color="taupe">
+        <span class="bb"><i></i><i></i><i></i><i></i></span>
+        <div class="show-media" role="img" aria-label="Cloudflare Zero Trust access preview"><div class="img m9"></div></div>
+        <p class="show-id">P-09 / DEVOPS — ZERO TRUST / R&amp;D</p>
+        <h3 class="show-title">Cloudflare Zero Trust Access</h3>
+        <p class="show-stack">Cloudflare Zero Trust &middot; WARP &middot; cloudflared &middot; ZTNA &middot; Device Posture</p>
+        <div class="show-links">
+          <button type="button" class="show-open" aria-haspopup="dialog">Details</button>
+        </div>
+        <!-- full description: shown in the pop-up window -->
+        <div class="show-more" hidden>
+          <p class="show-desc">
+            R&amp;D build of VPN-less access to private infrastructure with Cloudflare Zero
+            Trust: identity-provider authentication, WARP device enrollment, and an
+            outbound-only Cloudflare Tunnel (cloudflared) that exposes an internal subnet
+            with no inbound ports. Deny-by-default access policies combine identity with
+            device-posture checks, plus Gateway DNS/HTTP filtering.
+          </p>
+          <p class="show-result">Reaches internal services through Cloudflare's edge — a traditional VPN with open inbound ports is no longer needed.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -469,8 +467,8 @@
 <section id="certifications">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="section-index">06 / CERTIFICATIONS</span>
-      <h2 class="section-title">Credentials</h2>
+      <span class="section-index">05 / CERTIFICATIONS</span>
+      <h2 class="section-title">Licenses</h2>
       <span class="section-rule"></span>
     </div>
 
@@ -495,57 +493,61 @@
 <section id="skills">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="section-index">07 / SKILLS</span>
-      <h2 class="section-title">Toolkit</h2>
+      <span class="section-index">06 / SKILLS</span>
+      <h2 class="section-title">Technical</h2>
       <span class="section-rule"></span>
     </div>
 
     <div class="skill-columns">
       <div class="skill-group glass frame reveal" style="--acc:#8FB2CF"><span class="tick"></span>
-        <h3>Languages &amp; Analysis</h3>
+        <h3>Cloud / CI&middot;CD &amp; Automation</h3>
         <span class="hex-label">#8FB2CF</span>
         <div class="skill-tags">
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">Google Cloud</span>
+          <span class="skill-tag">Firebase</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">GitLab CI</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">Nginx</span>
+          <span class="skill-tag">Linux</span>
+        </div>
+      </div>
+
+      <div class="skill-group glass frame reveal" style="--acc:#8A9A8A"><span class="tick"></span>
+        <h3>Programming</h3>
+        <span class="hex-label">#8A9A8A</span>
+        <div class="skill-tags">
           <span class="skill-tag">Python</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
           <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Express.js</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Postman</span>
+        </div>
+      </div>
+
+      <div class="skill-group glass frame reveal" style="--acc:#8B7A70"><span class="tick"></span>
+        <h3>Data</h3>
+        <span class="hex-label">#8B7A70</span>
+        <div class="skill-tags">
           <span class="skill-tag">Pandas</span>
           <span class="skill-tag">NumPy</span>
           <span class="skill-tag">Matplotlib</span>
           <span class="skill-tag">Seaborn</span>
           <span class="skill-tag">Power BI</span>
           <span class="skill-tag">Excel</span>
-        </div>
-      </div>
-
-      <div class="skill-group glass frame reveal" style="--acc:#8A9A8A"><span class="tick"></span>
-        <h3>Machine Learning</h3>
-        <span class="hex-label">#8A9A8A</span>
-        <div class="skill-tags">
           <span class="skill-tag">scikit-learn</span>
           <span class="skill-tag">Keras</span>
           <span class="skill-tag">TensorFlow</span>
           <span class="skill-tag">XGBoost</span>
-          <span class="skill-tag">Roboflow</span>
           <span class="skill-tag">Transfer Learning</span>
-        </div>
-      </div>
-
-      <div class="skill-group glass frame reveal" style="--acc:#8B7A70"><span class="tick"></span>
-        <h3>Engineering &amp; Infra</h3>
-        <span class="hex-label">#8B7A70</span>
-        <div class="skill-tags">
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">Kubernetes</span>
-          <span class="skill-tag">Git</span>
-          <span class="skill-tag">GitHub</span>
-          <span class="skill-tag">GitLab CI</span>
-          <span class="skill-tag">AWS</span>
-          <span class="skill-tag">Google Cloud</span>
-          <span class="skill-tag">Linux</span>
-          <span class="skill-tag">Nginx</span>
-          <span class="skill-tag">MongoDB</span>
-          <span class="skill-tag">MySQL</span>
-          <span class="skill-tag">Express.js</span>
-          <span class="skill-tag">Postman</span>
+          <span class="skill-tag">Roboflow</span>
         </div>
       </div>
     </div>
@@ -565,7 +567,7 @@
     <div class="connect-box glass frame reveal"><span class="tick"></span>
       <p class="connect-eyebrow">08 / Connect</p>
       <h2 class="connect-title">Let's talk</h2>
-      <p>Open to conversations about data, machine learning, and things worth building.</p>
+      <p>Open to conversations about cloud, DevOps, and things worth building.</p>
       <div class="connect-links">
         <a class="tag-link" href="assets/Lena_Alenazi_CV.pdf" download="Lena_Alenazi_CV.pdf">&#8595; Download CV</a>
         <a class="tag-link" href="https://www.linkedin.com/in/lena-alenazi/" target="_blank" rel="noopener">LinkedIn</a>
