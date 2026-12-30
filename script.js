@@ -1,5 +1,27 @@
 const revealEls = document.querySelectorAll('.reveal');
 
+/* Stagger sibling .reveal items in the same parent so rows cascade in
+   instead of popping together (delay consumed by CSS via --rd). */
+const revealGroups = new Map();
+revealEls.forEach((el) => {
+  const p = el.parentElement;
+  if (!p) return;
+  if (!revealGroups.has(p)) revealGroups.set(p, []);
+  revealGroups.get(p).push(el);
+});
+revealGroups.forEach((items) => {
+  if (items.length < 2) return;
+  items.forEach((el, i) => el.style.setProperty('--rd', `${Math.min(i, 6) * 85}ms`));
+});
+
+/* Cascade the skill tags within each group as the group reveals. */
+document.querySelectorAll('.skill-group .skill-tags').forEach((wrap) => {
+  Array.from(wrap.children).forEach((tag, i) => {
+    tag.classList.add('sc');
+    tag.style.setProperty('--rd', `${Math.min(i, 11) * 45}ms`);
+  });
+});
+
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {

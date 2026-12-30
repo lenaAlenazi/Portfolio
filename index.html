@@ -561,6 +561,52 @@
     </blockquote>
   </div>
 </section>
+
+<section class="pipeline-game" id="ship" aria-label="Ship it mini game">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-index">// BONUS ROUND</span>
+      <h2 class="section-title">Ship it</h2>
+      <span class="section-rule"></span>
+    </div>
+
+    <div class="pg-shell glass frame reveal" id="pgShell"><span class="tick"></span>
+      <p class="pg-hint">A tiny CI/CD run. Hit <b>Space</b> (or tap the bar) when the marker lands in the green zone to pass each stage. Clear <b>Build → Test → Deploy</b> to ship.</p>
+
+      <div class="pg-stages" id="pgStages">
+        <span class="pg-stage"><span class="pg-dot"></span>BUILD</span>
+        <span class="pg-stage"><span class="pg-dot"></span>TEST</span>
+        <span class="pg-stage"><span class="pg-dot"></span>DEPLOY</span>
+      </div>
+
+      <div class="pg-track" id="pgTrack" role="button" tabindex="0" aria-label="Lock the pipeline stage">
+        <div class="pg-zone" id="pgZone"></div>
+        <div class="pg-needle" id="pgNeedle"></div>
+      </div>
+
+      <div class="pg-controls">
+        <button class="pg-btn" id="pgAction" type="button">Start pipeline</button>
+        <span class="pg-status" id="pgStatus">Ready to deploy</span>
+      </div>
+
+      <div class="pg-win" id="pgWin" hidden>
+        <p class="pg-win-title">🚀 Shipped!</p>
+        <p class="pg-win-sub">Warp to a section</p>
+        <div class="pg-links">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#work">Projects</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#skills">Skills</a>
+          <a href="#connect">Connect</a>
+        </div>
+      </div>
+
+      <canvas class="pg-fx" id="pgFx" aria-hidden="true"></canvas>
+    </div>
+  </div>
+</section>
   
 <section class="connect" id="connect">
   <div class="wrap">
@@ -605,5 +651,6 @@
 <script src="script.js"></script>
 <script src="hero-fx.js"></script>
 <script src="projects3d.js"></script>
+<script src="pipeline-game.js"></script>
 </body>
 </html>
