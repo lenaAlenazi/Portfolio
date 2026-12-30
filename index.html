@@ -571,7 +571,8 @@
     </div>
 
     <div class="pg-shell glass frame reveal" id="pgShell"><span class="tick"></span>
-      <p class="pg-hint">A tiny CI/CD run. Hit <b>Space</b> (or tap the bar) when the marker lands in the green zone to pass each stage. Clear <b>Build → Test → Deploy</b> to ship.</p>
+      <p class="stage-hud stage-hud--tl" aria-hidden="true">PIPELINE / <span>3</span> STAGES</p>
+      <p class="stage-hud stage-hud--tr" aria-hidden="true"><span class="hint-fine">[ SPACE OR TAP &middot; HIT THE GREEN ]</span><span class="hint-touch">[ TAP THE BAR &middot; HIT THE GREEN ]</span></p>
 
       <div class="pg-stages" id="pgStages">
         <span class="pg-stage"><span class="pg-dot"></span>BUILD</span>
@@ -581,7 +582,7 @@
 
       <div class="pg-track" id="pgTrack" role="button" tabindex="0" aria-label="Lock the pipeline stage">
         <div class="pg-zone" id="pgZone"></div>
-        <div class="pg-needle" id="pgNeedle"></div>
+        <div class="pg-needle" id="pgNeedle"><span class="pg-rider" aria-hidden="true"><svg viewBox="0 0 34 32" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="17" y1="1" x2="17" y2="7" stroke="#C8B08C" stroke-width="1.6"/><circle cx="17" cy="2" r="2.2" fill="#C8B08C"/><rect x="4" y="7" width="26" height="18" rx="5.5" fill="#C8B08C"/><rect x="8" y="11.5" width="18" height="9" rx="4.5" fill="#141922"/><circle cx="13" cy="16" r="2.1" fill="#8FB2CF"/><circle cx="21" cy="16" r="2.1" fill="#8FB2CF"/><rect x="9" y="24.5" width="5" height="3.5" rx="1.6" fill="#C8B08C"/><rect x="20" y="24.5" width="5" height="3.5" rx="1.6" fill="#C8B08C"/></svg></span></div>
       </div>
 
       <div class="pg-controls">
@@ -590,7 +591,7 @@
       </div>
 
       <div class="pg-win" id="pgWin" hidden>
-        <p class="pg-win-title">🚀 Shipped!</p>
+        <p class="pg-win-title">Shipped!</p>
         <p class="pg-win-sub">Warp to a section</p>
         <div class="pg-links">
           <a href="#about">About</a>

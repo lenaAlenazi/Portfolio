@@ -93,7 +93,7 @@
   function winGame() {
     phase = 'won';
     dots.forEach((d) => { d.classList.remove('active', 'failed'); d.classList.add('passed'); });
-    statusEl.textContent = 'Shipped to production \uD83D\uDE80';
+    statusEl.textContent = 'Shipped to production';
     action.textContent = 'Run again';
     win.hidden = false;
     burst();
